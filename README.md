@@ -12,3 +12,11 @@ Open `index.html` in a browser. Keep `imgfile.png` beside it; the page uses this
 - Original placeholder portrait, now replaced by `imgfile.png`: [Unsplash](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85)
 - Script typeface: [Alex Brush on Google Fonts](https://fonts.google.com/specimen/Alex+Brush)
 - Google Fonts stylesheet: [Alex Brush CSS](https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap)
+
+## Profiles
+
+- [GitHub](https://github.com/thegoddo)
+- [LinkedIn](https://linkedin.com/in/thegoddo)
+- [X](https://x.com/thegod_do)
+- [Portfolio](https://thegoddo.me)
+- [Hugging Face](https://huggingface.co/thegoddo)
