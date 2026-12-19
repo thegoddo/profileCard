@@ -1,0 +1,14 @@
+# Personal Profile Card
+
+A responsive, single-file profile card with a light/dark theme toggle and a layered portrait cutout.
+
+## Open the page
+
+Open `index.html` in a browser. Keep `photo-1534528741775-53994a69daeb.png` beside it; the page uses this local transparent portrait asset.
+
+## References
+
+- Design reference: [Pinterest](https://www.pinterest.com/pin/892697957391299988/)
+- Portrait source: [Unsplash](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85)
+- Script typeface: [Alex Brush on Google Fonts](https://fonts.google.com/specimen/Alex+Brush)
+- Google Fonts stylesheet: [Alex Brush CSS](https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap)
