@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4347a8">
+  <title>Your Name — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fffdfb;
+      --muted: rgba(255,253,251,.72);
+      --paper: #4347a8;
+      --accent: #c5baff;
+      --panel: #292832;
+      --line: rgba(255,255,255,.82);
+      --shadow: rgba(10,8,39,.25);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--paper); }
+    body {
+      min-height: 100svh; margin: 0; overflow-x: hidden; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--paper);
+      transition: color .45s ease, background .45s ease;
+    }
+    .watermark {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      display: grid; place-items: center; color: #171448; opacity: .055;
+      mix-blend-mode: multiply; user-select: none;
+      font: 700 clamp(100px, 23vw, 340px)/.8 Georgia, "Times New Roman", serif;
+      letter-spacing: -.09em; white-space: nowrap; transform: rotate(-18deg);
+    }
+    body::before {
+      content: ""; position: fixed; inset: -20%; pointer-events: none; opacity: .16; z-index: 1;
+      background-image: radial-gradient(rgba(255,255,255,.62) .75px, transparent .95px);
+      background-size: 6px 6px; mix-blend-mode: soft-light;
+      transform: rotate(-12deg) scale(1.08);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: .105;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      background-size: 180px 180px; mix-blend-mode: soft-light;
+    }
+    body.light {
+      color-scheme: light;
+      --ink: #211d3b; --muted: rgba(33,29,59,.72); --paper: #e8e5fa; --paper-deep: #d7d2f2;
+      --accent: #5447a8; --panel: #d1cde0; --line: rgba(39,34,70,.76); --shadow: rgba(46,37,101,.12);
+      background-color: var(--paper);
+    }
+    .page { position: relative; z-index: 3; width: min(100%, 1440px); height: 100svh; min-height: 560px; margin: 0 auto; padding: 24px clamp(20px, 5.5vw, 82px) 28px; display: flex; flex-direction: column; }
+    .topbar { display: flex; justify-content: center; align-items: center; min-height: 42px; position: relative; }
+    .brand { font-size: 15px; letter-spacing: .18em; text-transform: lowercase; color: var(--muted); }
+    .brand strong { color: var(--ink); font-weight: 750; letter-spacing: .04em; }
+    .theme-toggle { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.09); color: var(--ink); cursor: pointer; transition: transform .2s ease, background .3s ease, border-color .3s ease; }
+    .theme-toggle:hover { transform: translateY(-2px) rotate(-8deg); background: rgba(255,255,255,.18); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .sun-icon { display: none; }
+    .light .sun-icon { display: block; }
+    .light .moon-icon { display: none; }
+    .stage { flex: 1; min-height: 0; width: min(100%, 1000px); margin: 8px auto; position: relative; display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: center; }
+    .portrait-card { position: relative; grid-column: 2; grid-row: 1; width: 100%; height: min(68svh, 100%); min-height: 0; overflow: visible; isolation: isolate; }
+    .portrait-frame { position: absolute; inset: auto 0 0; height: 58%; z-index: 1; overflow: hidden; border-radius: 0; background: var(--panel); box-shadow: 0 32px 90px var(--shadow); transition: background .45s ease, box-shadow .45s ease; }
+    .portrait-photo, .portrait-cutout { position: absolute; left: 0; bottom: 0; width: 100%; display: block; object-fit: cover; object-position: top center; filter: grayscale(100%) contrast(1.05); }
+    .portrait-photo { height: 172.414%; }
+    .portrait-cutout { height: 100%; z-index: 2; pointer-events: none; }
+    .light .portrait-frame { background: #bdb9cd; }
+    .name-block { grid-column: 1 / 3; grid-row: 1; align-self: start; z-index: 3; margin-top: 21%; pointer-events: none; }
+    .eyebrow { margin: 0 0 12px; font-size: 10px; text-transform: uppercase; letter-spacing: .24em; color: var(--muted); }
+    h1 { margin: 0; font: 400 clamp(50px, 7.7vw, 104px)/.84 Georgia, "Times New Roman", serif; letter-spacing: -.075em; text-shadow: 0 2px 24px var(--shadow); }
+    .name-line { display: block; padding-left: .56em; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .52em; line-height: .95; letter-spacing: -.01em; font-weight: 650; text-transform: uppercase; }
+    .script-initial { display: inline-block; margin-right: -.05em; font-family: "Alex Brush", cursive; font-size: 2em; font-weight: 400; line-height: .7; letter-spacing: 0; text-transform: none; transform: translateY(.12em); }
+    .role { grid-column: 3; grid-row: 1; z-index: 3; align-self: end; margin: 0 0 21% -14%; max-width: 260px; font-size: clamp(23px, 3vw, 37px); line-height: .98; font-weight: 760; letter-spacing: -.065em; }
+    .role small { display: block; margin-top: 12px; color: var(--muted); font-size: 10px; font-weight: 600; line-height: 1.4; letter-spacing: .17em; text-transform: uppercase; }
+    .light .role, .light .role small { color: #7563d7; }
+    .light h1 { color: #7563d7; }
+    .frame-line { position: absolute; z-index: 2; left: 1%; top: 43%; width: 45%; height: 28%; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); pointer-events: none; }
+    .frame-line::before { content: ""; position: absolute; right: 0; bottom: -1px; height: 1px; width: 26%; background: var(--line); }
+    .index-mark { position: absolute; right: 0; top: 15%; writing-mode: vertical-rl; color: var(--muted); font-size: 9px; letter-spacing: .24em; }
+    .bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-top: 10px; }
+    .skills-label { margin: 0 0 10px; color: var(--muted); font-size: 9px; letter-spacing: .23em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { border: 1px solid var(--line); border-radius: 99px; padding: 9px 14px; font-size: 11px; letter-spacing: .02em; background: rgba(255,255,255,.055); }
+    .caption { max-width: 190px; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: right; letter-spacing: .04em; }
+    @media (max-width: 760px) {
+      .page { padding: 16px 22px 20px; }
+      .stage { margin: 8px auto; width: min(100%, 560px); grid-template-columns: .3fr 1fr .25fr; }
+      .portrait-card { grid-column: 2; height: min(66svh, 100%); min-height: 0; }
+      .name-block { grid-column: 1 / 3; margin-top: 33%; margin-left: -3%; }
+      h1 { font-size: clamp(51px, 12vw, 78px); }
+      .role { grid-column: 2 / 4; margin: 0 -1% 17% -8%; max-width: 205px; justify-self: end; font-size: clamp(23px, 6vw, 31px); }
+      .frame-line { left: 0; top: 44%; width: 43%; height: 26%; }
+      .index-mark { right: -3px; top: 8%; }
+      .bottom { align-items: start; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 12px 17px 16px; }
+      .brand { font-size: 13px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .stage { display: block; min-height: 0; margin: 8px auto; flex: 1; }
+      .portrait-card { position: absolute; width: 74%; height: calc(100% - 40px); min-height: 0; left: 15%; top: 20px; }
+      .name-block { position: absolute; left: 0; top: 21%; margin: 0; }
+      h1 { font-size: clamp(48px, 13vw, 66px); }
+      .eyebrow { font-size: 8px; margin-bottom: 9px; }
+      .role { position: absolute; right: 0; bottom: 12%; margin: 0; max-width: 165px; font-size: 25px; }
+      .role small { font-size: 8px; margin-top: 8px; }
+      .frame-line { top: 53%; width: 49%; height: 30%; }
+      .index-mark { top: 24px; right: 0; font-size: 8px; }
+      .bottom { padding-top: 5px; }
+      .skill { padding: 8px 11px; font-size: 10px; }
+      .caption { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="watermark" aria-hidden="true">thegoddo</div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><strong>thegoddo</strong></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 15.4A8.6 8.6 0 0 1 8.6 3.9 8.7 8.7 0 1 0 20.1 15.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <section class="stage" aria-labelledby="profile-name">
+      <div class="portrait-card" role="img" aria-label="Black and white portrait">
+        <div class="portrait-frame">
+          <!-- Both layers use the same transparent PNG and geometry so the cutout aligns at the frame edge. -->
+          <img class="portrait-photo" src="./photo-1534528741775-53994a69daeb.png" alt="" aria-hidden="true" />
+        </div>
+        <img class="portrait-cutout" src="./photo-1534528741775-53994a69daeb.png" alt="" aria-hidden="true" />
+      </div>
+      <div class="name-block">
+        <p class="eyebrow">Independent creative technologist</p>
+        <h1 id="profile-name"><span class="name-line"><span class="script-initial">Y</span>our</span><span class="name-line">Name</span></h1>
+      </div>
+      <p class="role">Full Stack<br>Developer<small>Designing useful things for the web</small></p>
+      <div class="frame-line" aria-hidden="true"></div>
+      <span class="index-mark" aria-hidden="true">PROFILE — 001</span>
+    </section>
+    <footer class="bottom">
+      <div>
+        <p class="skills-label">Tools of the trade</p>
+        <div class="skills" aria-label="Technical skills">
+          <span class="skill">Python</span><span class="skill">JavaScript</span><span class="skill">React</span>
+        </div>
+      </div>
+      <div class="caption">Curious by nature.<br>Thoughtful by design.</div>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const button = document.querySelector('.theme-toggle');
+      const root = document.body;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const savedTheme = localStorage.getItem('profile-theme');
+      if (savedTheme === 'light') root.classList.add('light');
+
+      function syncThemeControl() {
+        const isLight = root.classList.contains('light');
+        const next = isLight ? 'dark' : 'light';
+        button.setAttribute('aria-label', `Switch to ${next} mode`);
+        button.setAttribute('title', `Switch to ${next} mode`);
+        themeColor.setAttribute('content', isLight ? '#e8e5fa' : '#4347a8');
+      }
+      syncThemeControl();
+      button.addEventListener('click', () => {
+        root.classList.toggle('light');
+        const theme = root.classList.contains('light') ? 'light' : 'dark';
+        localStorage.setItem('profile-theme', theme);
+        syncThemeControl();
+      });
+    })();
+  </script>
+</body>
+</html>
