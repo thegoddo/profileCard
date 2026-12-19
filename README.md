@@ -2,6 +2,26 @@
 
 A responsive, single-file profile card with a light/dark theme toggle and a layered portrait cutout.
 
+## Screenshots
+
+<details>
+<summary>Mobile references</summary>
+
+![Mobile profile card reference](./Screen%20Shot%202026-12-19%20at%2012.00.41.png)
+
+![Mobile profile card reference](./Screen%20Shot%202026-12-19%20at%2012.00.53.png)
+
+</details>
+
+<details>
+<summary>Desktop references</summary>
+
+![Desktop profile card reference](./Screenshot%202026-12-19%20115954.png)
+
+![Desktop profile card reference](./Screenshot%202026-12-19%20120145.png)
+
+</details>
+
 ## Open the page
 
 Open `index.html` in a browser. Keep `imgfile.png` beside it; the page uses this local transparent portrait asset.
